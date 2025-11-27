@@ -1,29 +1,29 @@
-## Explorando falhas no FTP
+# Explorando falhas no FTP
 
-Vulnerabilidades no FTP
+Vulnerabilidades no FTP:
 
 - Anonymous authentication;
 - Directory traversal attack;
 - Cross-site scripting;
 - Dridex.
 
-## Ferramenta utilizada: 
+# Ferramenta utilizada: 
 
-# Metasploit
+### Metasploit
 
 É uma ferramenta utilizaza por cibercriminosos e hackers
 éticos para investigar vulnerabilidades em redes e servidores.
 
 ## Ferramentas do Metasploit
 
- # msfconsole: modo console;
+ ### msfconsole: modo console;
 
 - msfweb: Interface gráfica via browser;
 - msfplayload: gerar e customizar payloads;
 - msfcli: Interface de automatização de invasão;
 - msflogdump: exibirá as sessões de arquivos
 
-Payloads
+### Payloads
 
 Módulos para exploit, sendo de três tipos:
 - Singles;
@@ -54,35 +54,21 @@ Abrir Metasploitable e criar arquivo "flag.txt" pois, iremos tentar acessar o ft
 
 🎯 O que o exploit faz?
 
-O módulo do Metasploit automatiza esse processo:
-
-Envia um login malicioso contendo :)
-
-Ativa a backdoor
-
-Conecta à porta 6200
-
-Gera uma shell backdoor no alvo (geralmente root ou nobody)
-
-Entrega uma sessão ao atacante (no LAB)
-
-No fim, você ganha uma shell remota na máquina vulnerável.
+- O módulo do Metasploit automatiza esse processo:
+- Envia um login malicioso contendo :)
+- Ativa a backdoor
+- Conecta à porta 6200
+- Gera uma shell backdoor no alvo (geralmente root ou nobody)
+- Entrega uma sessão ao atacante (no LAB)
+- No fim, você ganha uma shell remota na máquina vulnerável.
 
 ⚠️ IMPORTANTE!
 
 Esse exploit:
 
-só funciona na versão vulnerável específica: VSFTPD 2.3.4
-
-a vulnerabilidade é antiga e famosa, e praticamente não existe mais em ambientes reais
-
-é usado quase sempre em máquinas de laboratório, como:
-
-Metasploitable 2
-
-VulnHub
-
-TryHackMe/HackTheBox labs
+- só funciona na versão vulnerável específica: VSFTPD 2.3.4
+- a vulnerabilidade é antiga e famosa, e praticamente não existe mais em ambientes reais
+- é usado quase sempre em máquinas de laboratório, como: Metasploitable, VulnHub, TryHackMe/HackTheBox labs
 
 Ou seja:
 
@@ -92,10 +78,12 @@ Ou seja:
 
 ## 
 
-- Em seguida acesse o Linux e utilize o script " msfconsole" 
+# Segunda Etapa 
+
+- A cesse o Linux e utilize o script " msfconsole" 
 - Utilize o script "use exploit/unix/ftp/vsftpd_234_backdoor" = para atacar o VSFTPD 2.3.4 que é uma versão do servidor FTP comprometida por um atacante em 2011.
 - Para saber o Ip da maquina Metasploitable utilize o "ip a", feito isso, utilize o script a seguir
-- "set rhost 192.168.56.103" (utilize o ip da maquina que deseja ter acesso) - Define o alvo que será atacado
+- "set rhost 192.168.56.103" (utilize o ip da maquina que deseja ter acesso) = Esse script Define o alvo que será atacado
 - Em seguida utilize "set payload payload/cmd/unix/interact"  = Define um payload que abre um shell simples UNIX
 - Utilize "exploit"  para realizar a conexão e se der certo, terá esse retorno: 
 
